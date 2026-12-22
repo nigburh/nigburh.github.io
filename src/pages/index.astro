@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { EXPERTISE } from '../content'
+---
+
+<Layout>
+  <div class="status-message">
+    Ihr Partner für innovative und maßgeschneiderte Softwarelösungen
+  </div>
+
+  <p>
+    Willkommen bei Nigbur CodeSolutions!<br />
+    Wir konzentrieren uns darauf, komplexe Herausforderungen in der digitalen Welt zu meistern –
+    mit effizientem Code, innovativen Ansätzen und transparenter Kommunikation.
+  </p>
+
+  <h2>Unsere Erfahrung</h2>
+  <div class="chips">
+    {EXPERTISE.map((e) => (
+      <span class="chip">{e}</span>
+    ))}
+  </div>
+  <p>
+    Mit Erfahrung in den Bereichen Telematik, IoT, KI und Cyber Security glauben wir an effizienten Code, innovative
+    Ansätze und transparente Kommunikation, um langfristige Werte für unsere Kunden zu schaffen.
+  </p>
+
+  <div class="button-row">
+    <a class="cta-button" href="/leistungen/">Unsere Leistungen</a>
+    <a class="cta-button secondary" href="/kontakt/">Kontakt aufnehmen</a>
+  </div>
+</Layout>

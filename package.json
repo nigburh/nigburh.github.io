@@ -4,22 +4,17 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/spa-routes.mjs",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.1",
     "@fontsource/roboto": "^5.3.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.4"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

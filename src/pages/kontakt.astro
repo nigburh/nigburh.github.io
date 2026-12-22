@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { EMAIL } from '../content'
+---
+
+<Layout title="Kontakt">
+  <h2>Kontakt</h2>
+  <p class="contact-info">
+    Für Anfragen oder Kooperationsmöglichkeiten erreichen Sie uns gerne direkt per E-Mail:
+  </p>
+  <a class="cta-button" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+
+  <h3 class="contact-heading">Anschrift</h3>
+  <p>
+    Nigbur CodeSolutions UG (haftungsbeschränkt)<br />
+    Straße der Jugend 18<br />
+    14974 Ludwigsfelde
+  </p>
+</Layout>
