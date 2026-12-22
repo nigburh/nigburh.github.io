@@ -1,0 +1,87 @@
+---
+import '@fontsource/montserrat/400.css'
+import '@fontsource/montserrat/700.css'
+import '@fontsource/roboto/300.css'
+import '@fontsource/roboto/400.css'
+import '@fontsource/roboto/700.css'
+import '../styles.css'
+
+interface Props {
+  title?: string
+}
+
+const { title } = Astro.props
+const pageTitle = title ? `${title} - Nigbur CodeSolutions` : 'Nigbur CodeSolutions'
+
+const NAV = [
+  { href: '/', label: 'Start' },
+  { href: '/leistungen/', label: 'Leistungen' },
+  { href: '/kontakt/', label: 'Kontakt' },
+]
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Nigbur CodeSolutions – Ihr Partner für innovative und maßgeschneiderte Softwarelösungen: Individualsoftware, IoT, Telematik, KI und Cyber Security." />
+    <title>{pageTitle}</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <script is:inline>
+      // Nach einem Klick innerhalb der Website nur den Inhaltsbereich animieren (siehe styles.css)
+      if (document.referrer.startsWith(location.origin + '/')) document.documentElement.classList.add('navigated')
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="image-section">
+          <a href="/">
+            <img src="/logo-iot.jpg" alt="Coding und Problemlösung bei Nigbur CodeSolutions" width="1920" height="1459" />
+          </a>
+        </div>
+        <nav class="main-nav">
+          {NAV.map(({ href, label }) => {
+            const active = Astro.url.pathname === href
+            return <a href={href} class:list={{ active }} aria-current={active ? 'page' : undefined}>{label}</a>
+          })}
+        </nav>
+      </header>
+
+      <main class="main-content page-frame">
+        <slot />
+      </main>
+
+      <footer>
+        <p>
+          &copy; <span id="year">{new Date().getFullYear()}</span> Nigbur CodeSolutions. Alle Rechte vorbehalten.{' '}
+          <a href="/impressum/">Impressum</a> | <a href="/datenschutz/">Datenschutz</a>
+        </p>
+      </footer>
+    </div>
+
+    <script is:inline>
+      // Das Jahr im HTML stammt vom letzten Build, daher im Browser aktualisieren
+      document.getElementById('year').textContent = new Date().getFullYear()
+
+      // Beim Seitenwechsel die Scrollposition behalten und höchstens bis zur Navigation
+      // hochscrollen. Die Position steht am verlassenen Verlaufseintrag, es wird nichts im
+      // Browser-Speicher abgelegt. Ohne Navigation API startet die Seite einfach oben.
+      if (window.navigation?.activation) {
+        const { from, navigationType } = navigation.activation
+        const scrollY = navigationType === 'push' && from?.getState()?.scrollY
+        if (scrollY) {
+          const nav = document.querySelector('.main-nav')
+          window.scrollTo(0, Math.min(scrollY, nav.getBoundingClientRect().top + window.scrollY))
+        }
+
+        document.addEventListener('click', (event) => {
+          if (event.target.closest('a[href^="/"]')) {
+            navigation.updateCurrentEntry({ state: { scrollY: window.scrollY } })
+          }
+        })
+      }
+    </script>
+  </body>
+</html>

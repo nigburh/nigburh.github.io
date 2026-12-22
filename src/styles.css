@@ -38,6 +38,13 @@
             box-sizing: border-box; /* Padding wird in die Breite eingerechnet */
         }
 
+        /* Nach einem Seitenwechsel wird nur der Inhaltsbereich animiert, nicht der ganze Rahmen */
+        .navigated .container {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+
         @keyframes fadeInSlideUp {
             to {
                 opacity: 1;

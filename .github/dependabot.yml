@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Kleinere Updates gesammelt in einem PR, Major-Updates einzeln
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # @astrojs/check unterstützt derzeit nur TypeScript 5 und 6
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
