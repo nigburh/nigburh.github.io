@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.1",
-    "@fontsource/roboto": "^5.3.1",
+    "@fontsource/roboto": "^6.0.0",
     "astro": "^7.5.3"
   },
   "devDependencies": {
